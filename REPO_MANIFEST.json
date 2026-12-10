@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "1.0.0",
+  "name": "quant-gram",
+  "wave": "W3",
+  "role": "QuantGram — Media-First Instagram & Reels Social App on Shared ATProto Graph (QuantID + DID Identity, Carousels, 9:16 Reels, 24h Stories, Creator Studio & QuantChat Moments Feed)",
+  "standalone": true,
+  "defaultBranch": "main",
+  "license": "MIT",
+  "adr": [
+    "ADR-009",
+    "ADR-011",
+    "ADR-023",
+    "ADR-024",
+    "ADR-025",
+    "ADR-030",
+    "ADR-031"
+  ],
+  "domains": [
+    "gram.quantrinity.in"
+  ],
+  "ports": {
+    "gram-media": 4320
+  },
+  "databases": [
+    "quant_gram"
+  ],
+  "natsPrefix": "quant.gram",
+  "mcpEndpoint": "/mcp",
+  "boundaries": {
+    "identity": "quant-mail/QuantID OIDC PKCE (sub + shared ATProto DID)",
+    "sharedGraph": "quant-zing ATProto PDS/AppView mirror",
+    "momentsConsumer": "quant-chat GET /v1/moments-feed (zero duplicate content DB)",
+    "consumerUiInsideQuantPlatform": false
+  },
+  "upstreams": [
+    {
+      "repo": "bluesky-social/atproto",
+      "license": "MIT OR Apache-2.0",
+      "pattern": "pinned-lib"
+    },
+    {
+      "repo": "bluesky-social/ozone",
+      "license": "MIT OR Apache-2.0",
+      "pattern": "reference-pattern"
+    },
+    {
+      "repo": "bluesky-social/social-app",
+      "license": "MIT",
+      "pattern": "hard-ui-fork"
+    }
+  ]
+}

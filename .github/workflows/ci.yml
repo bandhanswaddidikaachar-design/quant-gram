@@ -1,0 +1,60 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quant-gram-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  license-ee-firewall:
+    name: License / EE firewall + manifest
+    uses: quantrinitylab/quant-platform/.github/workflows/reusable-quant-ci.yml@93ca0b49ba09013b070c06d13e6bb9a41b1f5d1f
+    permissions:
+      contents: read
+    with:
+      repo_name: quant-gram
+      working-directory: .
+      node-version: "24"
+      run-typecheck: false
+      run-tests: false
+      run-build: false
+
+  gram-media-tests:
+    name: gram-media unit & integration tests (node --test)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Setup Node.js 24
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "24"
+      - name: Run gram-media test suite
+        run: node --test services/gram-media/tests/gram-media.test.mjs
+      - name: Verify REPO_MANIFEST.json schema and zero-AGPL posture
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const m = JSON.parse(fs.readFileSync("REPO_MANIFEST.json", "utf8"));
+            for (const key of ["schemaVersion","name","wave","domains","ports","databases","natsPrefix","upstreams"]) {
+              if (!(key in m)) throw new Error(`REPO_MANIFEST.json missing required key: ${key}`);
+            }
+            const banned = /(pixelfed|immich|peertube|loops|minio|grafana|searxng|stalwart|forgejo)/i;
+            for (const up of m.upstreams) {
+              if (banned.test(up.repo)) throw new Error(`Banned upstream detected: ${up.repo}`);
+            }
+            const seen = new Set();
+            for (const [svc, port] of Object.entries(m.ports)) {
+              if (!Number.isInteger(port) || port <= 0 || port > 65535) throw new Error(`Invalid port for ${svc}: ${port}`);
+              if (seen.has(port)) throw new Error(`Duplicate port ${port} inside ${m.name}`);
+              seen.add(port);
+            }
+            console.log(`Manifest verified: ${m.name} (${m.wave}) with ${seen.size} unique port(s).`);
+          '

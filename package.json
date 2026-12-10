@@ -1,0 +1,16 @@
+{
+  "name": "quant-gram",
+  "version": "0.1.0",
+  "private": true,
+  "description": "QuantGram — Media-first Instagram & Reels social application on shared ATProto graph (ADR-011, ADR-031)",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "start": "node services/gram-media/src/index.mjs",
+    "test": "node --test services/gram-media/tests/gram-media.test.mjs",
+    "test:gram-media": "node --test services/gram-media/tests/gram-media.test.mjs"
+  }
+}

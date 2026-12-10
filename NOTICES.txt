@@ -1,0 +1,48 @@
+QuantGram (quantrinitylab/quant-gram) — Third-Party Notices
+============================================================
+
+Copyright (c) 2026 Quantrinity Labs
+
+This repository is licensed under the MIT License (see LICENSE). It is built
+as a standalone repository strictly outside quant-platform (ADR-031) and
+consumes only published @quant/* spine contracts and the shared ATProto
+identity/follow graph. Zero quant-platform application code is vendored here.
+
+Upstream & Protocol References (100% Permissive — MIT / Apache-2.0)
+-------------------------------------------------------------------
+1. ATProto (bluesky-social/atproto)
+   - License: MIT OR Apache-2.0
+   - Role: PINNED-LIB protocol specification, DID/AT-URI record addressing, and
+     AppView lexicon contracts (app.quantgram.photo, app.quantgram.carousel,
+     app.quantgram.reel, app.quantgram.story) on the shared ATProto graph.
+   - Repository: https://github.com/bluesky-social/atproto
+
+2. Ozone (bluesky-social/ozone)
+   - License: MIT OR Apache-2.0
+   - Role: Reference labeler/moderation schema pattern (com.atproto.label.defs)
+     for takedown (!hide/takedown), sensitive-media blur, and label negation.
+   - Repository: https://github.com/bluesky-social/ozone
+
+3. Bluesky Social App (bluesky-social/social-app)
+   - License: MIT
+   - Role: Interaction/client architecture reference only; QuantGram owns an
+     original Instagram/Reels media-first UX and ships zero Bluesky trademarks.
+   - Repository: https://github.com/bluesky-social/social-app
+
+Runtime Dependencies (Zero External npm Packages — ADR-011)
+------------------------------------------------------------
+The services/gram-media service has ZERO runtime npm dependencies and executes
+on Node.js 24 built-in modules only:
+  - node:http (HTTP API + static preview server)  Node.js — MIT
+  - node:sqlite (WAL persistence store)            Node.js — MIT
+  - node:crypto (CID/pHash digests, UUIDs)         Node.js — MIT
+  - node:fs, node:path, node:url                   Node.js — MIT
+Node.js is Copyright Node.js contributors, licensed under the MIT License:
+https://github.com/nodejs/node/blob/main/LICENSE
+
+Zero-AGPL & License Firewall Posture (ADR-023)
+----------------------------------------------
+- Strictly zero AGPL / GPL / SSPL / BSL / RSAL / EUPL code is linked, vendored,
+  or shipped in this repository.
+- AGPL media platforms (Pixelfed, Immich, Loops, PeerTube) are strictly
+  excluded; QuantGram is an original media-first implementation on ATProto.
